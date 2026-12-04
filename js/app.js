@@ -2,8 +2,8 @@
 // Al publicar cambios, subir el número aquí, en index.html, en pdf.js y en sw.js.
 // La configuración (js/config.js) se carga como script común en index.html
 const config = window.CONFIG_PLAN || { titulo: {}, pie: '' };
-import * as reglasMod from './reglas.js?v=2.2.5';
-import * as almacen from './almacenamiento.js?v=2.2.5';
+import * as reglasMod from './reglas.js?v=2.2.6';
+import * as almacen from './almacenamiento.js?v=2.2.6';
 
 const {
     analizarCarrera, validarCambio, estadosPermitidos, correlativasDe, calcularResumen, requisitosDelAnio,
@@ -580,7 +580,7 @@ function prepararHerramientas() {
         boton.disabled = true;
         boton.textContent = 'Generando…';
         try {
-            const { descargarPDF } = await import('./pdf.js?v=2.2.5');
+            const { descargarPDF } = await import('./pdf.js?v=2.2.6');
             await descargarPDF({ carrera, reglas: plan.reglas, progreso: progresoActual(), config });
         } catch (e) {
             console.error(e);
