@@ -10,7 +10,7 @@
       ],
       "finales": 12,
       "maxTalleres": 3,
-      "descripcion": "Para cursar materias de 3er año en adelante se necesitan 12 finales aprobados, de los cuales hasta 3 pueden ser talleres. El curso de ingreso no cuenta."
+      "descripcion": "Para cursar materias de 3er año en adelante se necesitan 12 finales aprobados, de los cuales hasta 3 pueden ser talleres. El curso de ingreso cuenta para los finales."
     },
     "aniosCompletosParaAnio": {
       "desdeAnio": 5,

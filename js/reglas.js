@@ -42,14 +42,16 @@ export function materiasQueHabilita(carrera, materia) {
 // Cuenta de finales que valen para el requisito de 3er año
 export function contarFinales(carrera, progreso, regla) {
     let materias = 0;
+    let ingreso = 0;
     let talleres = 0;
     for (const m of carrera.materias) {
         if (!estaAprobada(progreso, m.id)) continue;
         if (m.tipo === 'materia') materias++;
+        else if (m.tipo === 'ingreso') ingreso++;
         else if (m.tipo === 'taller') talleres++;
     }
     const talleresComputables = Math.min(talleres, regla?.maxTalleres ?? 0);
-    return { materias, talleres, total: materias + talleresComputables };
+    return { materias, ingreso, talleres, total: materias + ingreso + talleresComputables };
 }
 
 function aniosCompletos(carrera, progreso, hastaAnio) {
@@ -148,7 +150,7 @@ export function requisitosDelAnio(carrera, reglas, progreso, anio) {
     if (rf && anio >= rf.desdeAnio) {
         const { total } = contarFinales(carrera, progreso, rf);
         lista.push({
-            texto: `Para cursar las materias de ${nombreAnio(rf.desdeAnio)} en adelante se necesitan ${rf.finales} finales aprobados (hasta ${rf.maxTalleres} pueden ser talleres). El curso de ingreso no cuenta y los talleres no tienen este requisito.`,
+            texto: `Para cursar las materias de ${nombreAnio(rf.desdeAnio)} en adelante se necesitan ${rf.finales} finales aprobados (hasta ${rf.maxTalleres} pueden ser talleres). El curso de ingreso cuenta para los finales y los talleres no tienen este requisito.`,
             cumple: total >= rf.finales,
             estado: total >= rf.finales ? 'Cumplido.' : `Llevás ${total} de ${rf.finales}.`,
         });

@@ -66,17 +66,17 @@ function aprobarPrimerosAnios(c, filtro = () => true) {
     return p;
 }
 
-test('3er año: el ingreso no cuenta como final y se necesitan 12', () => {
+test('3er año: el ingreso cuenta como final y se necesitan 12', () => {
     const regla = plan.reglas.finalesParaAnio;
-    // ingreso + 11 materias -> no alcanza
+    // ingreso + 11 materias -> ya alcanza
     const materias = gt.materias.filter((m) => m.tipo === 'materia' && m.anio <= 2).slice(0, 11);
     const p = { L0000: { estado: 'aprobada' } };
     for (const m of materias) p[m.id] = { estado: 'aprobada' };
-    assert.equal(contarFinales(gt, p, regla).total, 11);
+    assert.equal(contarFinales(gt, p, regla).total, 12);
     const terceroSinCorrelativas = materia(gt, 'L0015'); // Matemática Financiera: pide L0002 y L0007
     let a = analizarMateria(gt, plan.reglas, p, terceroSinCorrelativas);
-    assert.equal(a.requisitos.length, 1);
-    // + 1 taller -> 12
+    assert.equal(a.requisitos.length, 0);
+    // + 1 taller no modifica el requisito ya cumplido
     p.LT001 = { estado: 'aprobada' };
     a = analizarMateria(gt, plan.reglas, p, terceroSinCorrelativas);
     assert.equal(a.requisitos.length, 0);
@@ -174,7 +174,7 @@ test('requisitos del año: 1ro y 2do no tienen; 3ro muestra cuántos finales lle
     const p = { L0002: { estado: 'aprobada' }, L0001: { estado: 'aprobada' }, L0000: { estado: 'aprobada' } };
     const r = requisitosDelAnio(gt, plan.reglas, p, 3);
     assert.equal(r.length, 1);
-    assert.equal(r[0].estado, 'Llevás 2 de 12.');
+    assert.equal(r[0].estado, 'Llevás 3 de 12.');
     assert.equal(r[0].cumple, false);
 });
 
